@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loyal Kitchen Foods 🍽️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --deep: #0D0D0D;
+    --charcoal: #1A1A1A;
+    --surface: #141414;
+    --card: #1E1E1E;
+    --border: rgba(201,168,76,0.2);
+    --text: #F0EAD6;
+    --muted: #9A9280;
+    --green: #2E7D52;
+    --red: #B34040;
+    --white: #FAFAF8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--deep); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(13,13,13,0.92); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gold); color: var(--deep);
+    border: none; padding: 10px 24px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--gold); display: block; transition: all 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+                var(--deep);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px);
+    pointer-events: none;
+  }
+  .hero-content {
+    text-align: center; z-index: 1;
+    padding: 0 5%; max-width: 900px;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 40px; height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; line-height: 1.05;
+    color: var(--white); margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: var(--muted); margin: 1.5rem 0 2.5rem;
+    font-weight: 300; letter-spacing: 0.02em; line-height: 1.6;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    border: none; padding: 15px 36px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--gold);
+    border: 1px solid var(--gold); padding: 15px 36px;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center; margin-top: 4rem;
+    padding-top: 3rem; border-top: 1px solid var(--border);
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--white);
+    line-height: 1.2;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .divider {
+    width: 60px; height: 1px; background: var(--gold); margin: 1.5rem auto;
+    position: relative;
+  }
+  .divider::before, .divider::after {
+    content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+  }
+  .divider::before { left: -12px; }
+  .divider::after { right: -12px; }
+
+  /* MENU SECTION */
+  .menu-section { background: var(--surface); }
+  .menu-tabs {
+    display: flex; gap: 0; justify-content: center;
+    border: 1px solid var(--border); border-radius: 3px;
+    overflow: hidden; width: fit-content; margin: 0 auto 3rem;
+  }
+  .menu-tab {
+    padding: 12px 28px; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+    background: transparent; border: none; color: var(--muted);
+    border-right: 1px solid var(--border);
+  }
+  .menu-tab:last-child { border-right: none; }
+  .menu-tab.active { background: var(--gold); color: var(--deep); }
+  .menu-tab:hover:not(.active) { color: var(--gold); background: rgba(201,168,76,0.05); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+  }
+  .menu-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1.5rem;
+    transition: all 0.3s; cursor: pointer; position: relative;
+    overflow: hidden;
+  }
+  .menu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .menu-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+  .menu-card-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--white); line-height: 1.3; }
+  .menu-badge {
+    font-size: 0.65rem; padding: 3px 10px; border-radius: 1px;
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    flex-shrink: 0; margin-left: 8px;
+  }
+  .badge-veg { background: rgba(46,125,82,0.15); color: #5BAF83; border: 1px solid rgba(46,125,82,0.3); }
+  .badge-non { background: rgba(179,64,64,0.15); color: #D9706F; border: 1px solid rgba(179,64,64,0.3); }
+  .menu-card-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+  .menu-price sup { font-size: 0.7rem; font-family: 'DM Sans', sans-serif; vertical-align: super; }
+  .add-btn {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--gold); width: 36px; height: 36px;
+    border-radius: 2px; cursor: pointer; font-size: 1.2rem;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  }
+  .add-btn:hover { background: var(--gold); color: var(--deep); border-color: var(--gold); }
+
+  /* CART */
+  .cart-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    background: var(--gold); color: var(--deep);
+    border: none; padding: 14px 24px;
+    border-radius: 2px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+    display: flex; align-items: center; gap: 10px;
+    transition: all 0.3s; transform: translateY(100px);
+  }
+  .cart-float.visible { transform: translateY(0); }
+  .cart-float:hover { background: var(--gold-light); transform: translateY(-2px) scale(1.02); }
+  .cart-count {
+    background: var(--deep); color: var(--gold);
+    border-radius: 50%; width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+  }
+
+  /* CHECKOUT MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(6px);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 2rem 1rem; overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--charcoal); border: 1px solid var(--border);
+    border-radius: 4px; width: 100%; max-width: 620px;
+    margin: auto;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-header {
+    padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); }
+  .modal-close {
+    background: none; border: none; color: var(--muted); font-size: 1.5rem;
+    cursor: pointer; line-height: 1; padding: 4px; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-body { padding: 2rem; }
+  .cart-items { margin-bottom: 1.5rem; }
+  .cart-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 0; border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 0.9rem; font-weight: 500; color: var(--white); }
+  .cart-item-price { font-size: 0.8rem; color: var(--gold); }
+  .qty-control { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--gold); width: 28px; height: 28px;
+    border-radius: 2px; cursor: pointer; font-size: 1rem;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  }
+  .qty-btn:hover { background: var(--gold); color: var(--deep); }
+  .qty-num { font-size: 0.9rem; font-weight: 600; min-width: 20px; text-align: center; }
+  .remove-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 4px; transition: color 0.2s; }
+  .remove-btn:hover { color: #D9706F; }
+
+  .cart-total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 0; border-top: 1px solid var(--border); margin-top: 0.5rem;
+  }
+  .cart-total-label { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .cart-total-amount { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); font-weight: 700; }
+
+  .checkout-form { margin-top: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 12px 14px;
+    border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.2s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  select option { background: var(--charcoal); }
+  textarea { resize: vertical; min-height: 80px; }
+  .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1rem 0; }
+  .payment-method {
+    border: 1px solid var(--border); border-radius: 2px;
+    padding: 12px; text-align: center; cursor: pointer;
+    transition: all 0.2s; color: var(--muted); font-size: 0.8rem;
+  }
+  .payment-method.selected { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.05); }
+  .payment-method:hover { border-color: rgba(201,168,76,0.5); color: var(--gold-light); }
+  .payment-icon { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+
+  .modal-footer { padding: 1.5rem 2rem; border-top: 1px solid var(--border); display: flex; gap: 1rem; }
+  .btn-wa {
+    flex: 1; background: #25D366; color: #fff;
+    border: none; padding: 14px; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-wa:hover { background: #1DA851; transform: translateY(-1px); }
+  .btn-place-order {
+    flex: 1; background: var(--gold); color: var(--deep);
+    border: none; padding: 14px; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-place-order:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* SUCCESS */
+  .success-overlay {
+    position: fixed; inset: 0; z-index: 3000;
+    background: rgba(0,0,0,0.9); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+  }
+  .success-overlay.open { display: flex; }
+  .success-box {
+    background: var(--charcoal); border: 1px solid var(--gold);
+    border-radius: 4px; padding: 3rem; max-width: 460px; width: 90%;
+    text-align: center; animation: slideIn 0.4s ease;
+  }
+  .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .success-box h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 0.75rem; }
+  .success-box p { color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+  .order-id { font-family: 'DM Sans', monospace; font-size: 0.8rem; color: var(--gold); letter-spacing: 0.15em; margin-bottom: 2rem; }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 4/3;
+    border: 1px solid var(--border); border-radius: 4px;
+    overflow: hidden; background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual-inner {
+    font-size: 8rem; opacity: 0.15;
+    position: absolute;
+  }
+  .about-visual-pattern {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(201,168,76,0.03) 20px, rgba(201,168,76,0.03) 21px);
+  }
+  .about-visual-content {
+    position: relative; z-index: 1; text-align: center; padding: 2rem;
+  }
+  .about-visual-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 0.5rem; }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+  .about-tag {
+    border: 1px solid var(--border); padding: 6px 14px; border-radius: 1px;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--white); line-height: 1.3; margin-bottom: 1.25rem; }
+  .about-text h2 em { color: var(--gold); font-style: italic; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .about-feature { display: flex; align-items: flex-start; gap: 1rem; }
+  .about-feature-icon { color: var(--gold); font-size: 1.2rem; margin-top: 2px; }
+  .about-feature-text h4 { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+  .about-feature-text p { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+  /* CONTACT */
+  .contact-section { background: var(--surface); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1.5rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+  .contact-item-icon { color: var(--gold); font-size: 1.2rem; margin-top: 2px; width: 20px; text-align: center; }
+  .contact-item-text p { color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+  .contact-item-text strong { color: var(--white); display: block; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 3px; }
+  .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 2rem; }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 1.5rem; }
+  .contact-form .form-group { margin-bottom: 1rem; }
+  .contact-form label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+
+  /* CHATBOT */
+  .chatbot-btn {
+    position: fixed; bottom: 2rem; left: 2rem; z-index: 999;
+    background: var(--charcoal); border: 1px solid var(--border);
+    color: var(--gold); width: 56px; height: 56px; border-radius: 50%;
+    cursor: pointer; font-size: 1.4rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chatbot-btn:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); transform: scale(1.1); }
+  .chat-window {
+    position: fixed; bottom: 6rem; left: 2rem; z-index: 998;
+    background: var(--charcoal); border: 1px solid var(--border);
+    border-radius: 6px; width: 340px; height: 480px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+    transform: scale(0.8) translateY(40px); opacity: 0; pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+  }
+  .chat-window.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+  .chat-header {
+    background: var(--gold); color: var(--deep); padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .chat-avatar { width: 36px; height: 36px; background: var(--deep); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .chat-header-info h4 { font-size: 0.9rem; font-weight: 700; }
+  .chat-header-info p { font-size: 0.72rem; opacity: 0.7; }
+  .chat-online { width: 8px; height: 8px; background: #25D366; border-radius: 50%; margin-left: auto; }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); }
+  .chat-msg {
+    max-width: 80%; padding: 0.6rem 0.9rem;
+    border-radius: 12px; font-size: 0.8rem; line-height: 1.5;
+  }
+  .chat-msg.bot { background: var(--surface); color: var(--text); border-bottom-left-radius: 3px; align-self: flex-start; }
+  .chat-msg.user { background: var(--gold); color: var(--deep); border-bottom-right-radius: 3px; align-self: flex-end; font-weight: 500; }
+  .chat-typing { display: flex; gap: 4px; align-items: center; padding: 0.6rem 0.9rem; background: var(--surface); border-radius: 12px; border-bottom-left-radius: 3px; width: fit-content; }
+  .chat-typing span { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: bounce 1.2s infinite; }
+  .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+  .chat-input-area { padding: 0.75rem; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+  .chat-input {
+    flex: 1; background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 8px 12px; border-radius: 20px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--gold); }
+  .chat-send {
+    background: var(--gold); border: none; color: var(--deep);
+    width: 36px; height: 36px; border-radius: 50%;
+    cursor: pointer; font-size: 0.9rem; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chat-send:hover { background: var(--gold-light); }
+  .chat-suggestions { padding: 0 1rem 0.75rem; display: flex; flex-wrap: wrap; gap: 6px; }
+  .suggestion-chip {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--gold); padding: 5px 12px; border-radius: 20px;
+    font-size: 0.72rem; cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .suggestion-chip:hover { background: rgba(201,168,76,0.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal); border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand { }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); font-weight: 700; margin-bottom: 1rem; }
+  .footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .footer-socials { display: flex; gap: 0.75rem; }
+  .social-link {
+    width: 36px; height: 36px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px; color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { color: var(--muted); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--text); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.8rem; color: var(--muted); }
+  .footer-copy span { color: var(--gold); }
+  .wa-order-link {
+    display: flex; align-items: center; gap: 6px;
+    background: #25D366; color: #fff; padding: 8px 16px;
+    border-radius: 2px; text-decoration: none;
+    font-size: 0.8rem; font-weight: 600; transition: all 0.2s;
+  }
+  .wa-order-link:hover { background: #1DA851; }
+
+  /* NOTIFICATION */
+  .notification {
+    position: fixed; top: 90px; right: 2rem; z-index: 5000;
+    background: var(--card); border: 1px solid var(--gold);
+    border-radius: 3px; padding: 12px 20px;
+    font-size: 0.85rem; color: var(--text);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    transform: translateX(120%); transition: transform 0.3s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .notification.show { transform: translateX(0); }
+  .notification-icon { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 5%; }
+    .hero-stats { gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .payment-methods { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .chat-window { width: calc(100vw - 4rem); }
+    .modal-footer { flex-direction: column; }
+  }
+
+  /* MENU CATEGORY HIDDEN */
+  .menu-category { display: none; }
+  .menu-category.active { display: grid; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">🍽️ Loyal <span>Kitchen</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#menu" class="nav-cta">Order Now</a>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Authentic Indian Cuisine</div>
+    <h1>Loyal Kitchen<em>Foods</em></h1>
+    <p class="hero-sub">Where every meal tells a story of tradition,<br>crafted with love and the finest spices.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="https://wa.me/919494866610?text=Hi! I'd like to order from Loyal Kitchen Foods 🍽️" target="_blank" class="btn-secondary">📱 Order on WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">11+</div><div class="stat-label">Signature Dishes</div></div>
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Average Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <span class="section-eyebrow">What We Serve</span>
+    <h2 class="section-title">Our <em>Signature</em> Menu</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="filterMenu('all')">All Items</button>
+    <button class="menu-tab" onclick="filterMenu('veg')">🥗 Vegetarian</button>
+    <button class="menu-tab" onclick="filterMenu('non')">🍗 Non-Veg</button>
+  </div>
+  <div class="menu-grid" id="menu-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-visual-inner">🍛</div>
+      <div class="about-visual-pattern"></div>
+      <div class="about-visual-content">
+        <div class="about-visual-title">Our Commitment</div>
+        <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">Every dish made with heart</p>
+        <div class="about-tags">
+          <span class="about-tag">Fresh</span>
+          <span class="about-tag">Hygienic</span>
+          <span class="about-tag">Authentic</span>
+          <span class="about-tag">Delivered Hot</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>Crafted with <em>Passion</em>,<br>Served with Pride</h2>
+      <p>At Loyal Kitchen Foods, we believe that great food is more than sustenance — it's a connection to heritage, culture, and family. Every recipe we serve has been passed down through generations.</p>
+      <p>From the smoky richness of our Butter Chicken to the fragrant spice of our Biryani, each dish is an experience waiting to unfold on your palate.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <span class="about-feature-icon">✦</span>
+          <div class="about-feature-text">
+            <h4>Farm-Fresh Ingredients</h4>
+            <p>Sourced daily from trusted local suppliers</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <span class="about-feature-icon">✦</span>
+          <div class="about-feature-text">
+            <h4>Master Chefs</h4>
+            <p>Decades of culinary expertise in every bite</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <span class="about-feature-icon">✦</span>
+          <div class="about-feature-text">
+            <h4>Fast & Reliable Delivery</h4>
+            <p>Hot meals at your doorstep, every time</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <span class="section-eyebrow">Find Us</span>
+    <h2 class="section-title">Get in <em>Touch</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Loyal Kitchen Foods</h3>
+      <div class="contact-item">
+        <span class="contact-item-icon">📍</span>
+        <div class="contact-item-text">
+          <strong>Address</strong>
+          <p>Park Lane Residency, Pragati Nagar<br>Hyderabad, Telangana</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">📞</span>
+        <div class="contact-item-text">
+          <strong>Phone</strong>
+          <p>+91 94948 66610</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">✉️</span>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <p>reddyaravind2201@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-item-icon">⏰</span>
+        <div class="contact-item-text">
+          <strong>Hours</strong>
+          <p>Mon – Sat: 11:00 AM – 10:30 PM<br>Sunday: 12:00 PM – 9:00 PM</p>
+        </div>
+      </div>
+      <a href="https://wa.me/919494866610?text=Hi! I'd like to order from Loyal Kitchen Foods 🍽️" target="_blank" class="wa-order-link" style="width:fit-content; margin-top:1rem;">
+        📱 WhatsApp Order
+      </a>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Rahul Sharma" /></div>
+      <div class="form-group" style="margin-bottom:1rem;"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210" /></div>
+      <div class="form-group" style="margin-bottom:1rem;"><label>Message</label><textarea placeholder="I'd like to enquire about catering for an event..."></textarea></div>
+      <button class="btn-primary" style="width:100%; padding:14px;" onclick="alert('Thank you! We\'ll contact you within 30 minutes.')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">🍽️ Loyal Kitchen Foods</div>
+      <p class="footer-desc">Serving authentic Indian flavors crafted with tradition and love. Order online or on WhatsApp for a taste of home, delivered fresh to your door.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="https://wa.me/919999999999" target="_blank" class="social-link">📱</a>
+        <a href="#" class="social-link">🐦</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Vegetarian</a></li>
+        <li><a href="#menu">Non-Vegetarian</a></li>
+        <li><a href="#menu">Biryani</a></li>
+        <li><a href="#menu">Curries</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Order</h4>
+      <ul>
+        <li><a href="#menu">Order Online</a></li>
+        <li><a href="https://wa.me/919494866610" target="_blank">WhatsApp Order</a></li>
+        <li><a href="#contact">Catering</a></li>
+        <li><a href="#contact">Bulk Orders</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Loyal Kitchen Foods</span>. All rights reserved.</p>
+    <a href="https://wa.me/919494866610?text=Hi! I'd like to place an order 🍽️" target="_blank" class="wa-order-link">
+      📱 Order on WhatsApp
+    </a>
+  </div>
+</footer>
+
+<!-- CART FLOAT -->
+<button class="cart-float" id="cartFloat" onclick="openCheckout()">
+  🛒 View Cart
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Your Order 🍽️</h2>
+      <button class="modal-close" onclick="closeCheckout()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-amount" id="cartTotal">₹0</span>
+      </div>
+      <div class="checkout-form">
+        <h4 style="font-family:'Playfair Display',serif; color:var(--white); margin-bottom:1rem; font-size:1.1rem;">Delivery Details</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="custPhone" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>Delivery Address</label>
+            <input type="text" id="custAddress" placeholder="House no, Street, Area, City" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>Special Instructions</label>
+            <textarea id="custNote" placeholder="Any special requests? (e.g., less spicy, no onion)"></textarea>
+          </div>
+        </div>
+        <h4 style="font-family:'Playfair Display',serif; color:var(--white); margin: 1rem 0 0.75rem; font-size:1rem;">Payment Method</h4>
+        <div class="payment-methods" id="paymentMethods">
+          <div class="payment-method selected" data-method="cod" onclick="selectPayment(this,'cod')">
+            <span class="payment-icon">💵</span>Cash on Delivery
+          </div>
+          <div class="payment-method" data-method="upi" onclick="selectPayment(this,'upi')">
+            <span class="payment-icon">📲</span>UPI / GPay
+          </div>
+          <div class="payment-method" data-method="card" onclick="selectPayment(this,'card')">
+            <span class="payment-icon">💳</span>Card Payment
+          </div>
+        </div>
+        <div id="upiSection" style="display:none;">
+          <div class="form-group">
+            <label>UPI ID</label>
+            <input type="text" id="upiId" placeholder="yourname@upi" />
+          </div>
+        </div>
+        <div id="cardSection" style="display:none;">
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label>Card Number</label>
+            <input type="text" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" placeholder="MM / YY" maxlength="7" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="•••" maxlength="3" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-wa" onclick="orderViaWhatsApp()">
+        📱 Order via WhatsApp
+      </button>
+      <button class="btn-place-order" onclick="placeOrder()">
+        Place Order →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your delicious meal is being prepared with love. We'll deliver it hot and fresh to your door.</p>
+    <div class="order-id" id="orderId">ORDER #LKF-XXXX</div>
+    <p style="font-size:0.8rem; color:var(--muted); margin-bottom:1.5rem;">Estimated delivery: <strong style="color:var(--gold)">30–45 minutes</strong></p>
+    <button class="btn-primary" onclick="closeSuccess()" style="width:100%;">Continue Browsing</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <span class="notification-icon">✓</span>
+  <span id="notifText">Item added to cart</span>
+</div>
+
+<!-- CHATBOT -->
+<button class="chatbot-btn" onclick="toggleChat()" title="Chat with us">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🍽️</div>
+    <div class="chat-header-info">
+      <h4>Loyal Kitchen Bot</h4>
+      <p>Usually replies instantly</p>
+    </div>
+    <div class="chat-online"></div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">👋 Welcome to <strong>Loyal Kitchen Foods</strong>! How can I help you today?</div>
+    <div class="chat-msg bot">I can help you with our menu, pricing, delivery, and more!</div>
+  </div>
+  <div class="chat-suggestions" id="chatSuggestions">
+    <button class="suggestion-chip" onclick="quickAsk('What is on the menu?')">📋 Menu</button>
+    <button class="suggestion-chip" onclick="quickAsk('What are the prices?')">💰 Prices</button>
+    <button class="suggestion-chip" onclick="quickAsk('How do I order?')">🛒 How to order</button>
+    <button class="suggestion-chip" onclick="quickAsk('What are the timings?')">⏰ Timings</button>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" type="text" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendChat()" />
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const menuItems = [
+  { id: 1, name: 'Aloo Gobi Curry', type: 'veg', price: 149, desc: 'Tender potato and cauliflower cooked in aromatic spices with a tangy tomato base.' },
+  { id: 2, name: 'Dal Tadka', type: 'veg', price: 129, desc: 'Yellow lentils tempered with cumin, garlic, and a smoky ghee tadka.' },
+  { id: 3, name: 'Vegetable Biryani', type: 'veg', price: 199, desc: 'Fragrant basmati rice layered with seasonal vegetables and whole spices.' },
+  { id: 4, name: 'Palak Paneer', type: 'veg', price: 179, desc: 'Creamy spinach gravy with soft paneer cubes, slow-cooked to perfection.' },
+  { id: 5, name: 'Kadai Paneer', type: 'veg', price: 189, desc: 'Paneer tossed in a robust kadai masala with bell peppers and onions.' },
+  { id: 6, name: 'Chicken Curry', type: 'non', price: 229, desc: 'Succulent chicken pieces in a rich, slow-simmered masala gravy.' },
+  { id: 7, name: 'Butter Chicken', type: 'non', price: 249, desc: 'Tender chicken in a velvety tomato-butter sauce — a timeless classic.' },
+  { id: 8, name: 'Mutton Curry', type: 'non', price: 299, desc: 'Bone-in mutton slow-cooked for hours in a fiery, aromatic curry.' },
+  { id: 9, name: 'Mutton Biryani', type: 'non', price: 349, desc: 'Dum-cooked basmati with tender mutton, saffron, and caramelized onions.' },
+  { id: 10, name: 'Prawn Masala', type: 'non', price: 279, desc: 'Juicy prawns cooked in a coastal-inspired spicy masala with kokum.' },
+  { id: 11, name: 'Crab Curry', type: 'non', price: 399, desc: 'Whole crab in a bold, coconut-kissed South Indian curry — chef\'s special.' },
+];
+
+let cart = {};
+let selectedPayment = 'cod';
+
+// ─── RENDER MENU ─────────────────────────────────────────────────────────────
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menu-grid');
+  const items = filter === 'all' ? menuItems : menuItems.filter(i => i.type === filter);
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card" id="card-${item.id}">
+      <div class="menu-card-header">
+        <div class="menu-card-name">${item.name}</div>
+        <span class="menu-badge ${item.type === 'veg' ? 'badge-veg' : 'badge-non'}">${item.type === 'veg' ? '🌿 Veg' : '🍗 Non-Veg'}</span>
+      </div>
+      <p class="menu-card-desc">${item.desc}</p>
+      <div class="menu-card-footer">
+        <div class="menu-price"><sup>₹</sup>${item.price}</div>
+        <button class="add-btn" onclick="addToCart(${item.id})" title="Add to cart">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMenu(type) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderMenu(type);
+}
+
+renderMenu();
+
+// ─── CART ─────────────────────────────────────────────────────────────────
+function addToCart(id) {
+  const item = menuItems.find(i => i.id === id);
+  cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...item, qty: 1 };
+  updateCartUI();
+  showNotification(`${item.name} added to cart! 🍽️`);
+  const btn = document.querySelector(`#card-${id} .add-btn`);
+  if (btn) { btn.textContent = '✓'; setTimeout(() => btn.textContent = '+', 1000); }
+}
+
+function updateCartUI() {
+  const count = Object.values(cart).reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const float = document.getElementById('cartFloat');
+  float.classList.toggle('visible', count > 0);
+}
+
+function openCheckout() {
+  renderCartItems();
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  const items = Object.values(cart);
+  if (!items.length) { container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:1rem;">Your cart is empty</p>'; }
+  else {
+    container.innerHTML = items.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price} each</div>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeItem(${item.id})" title="Remove">🗑</button>
+      </div>
+    `).join('');
+  }
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = `₹${total}`;
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCartUI();
+  renderCartItems();
+}
+function removeItem(id) { delete cart[id]; updateCartUI(); renderCartItems(); }
+
+function selectPayment(el, method) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayment = method;
+  document.getElementById('upiSection').style.display = method === 'upi' ? 'block' : 'none';
+  document.getElementById('cardSection').style.display = method === 'card' ? 'block' : 'none';
+}
+
+// ─── n8n WEBHOOK CONFIG ───────────────────────────────────────────────────
+// 👉 Paste your n8n Webhook URL below after creating the workflow in n8n
+const N8N_WEBHOOK_URL = 'https://reddyaravind.app.n8n.cloud/workflow/128WPMMmxmWlLHHp';
+
+async function sendToN8N(orderData) {
+  try {
+    const res = await fetch(N8N_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderData)
+    });
+    console.log('✅ Order sent to n8n:', orderData.orderId);
+  } catch (e) {
+    console.error('❌ n8n webhook error:', e.message);
+  }
+}
+
+function buildOrderPayload(source) {
+  const name = document.getElementById('custName').value.trim() || 'Customer';
+  const phone = document.getElementById('custPhone').value.trim() || '';
+  const address = document.getElementById('custAddress').value.trim() || '';
+  const note = document.getElementById('custNote').value.trim() || '';
+  const items = Object.values(cart);
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const orderId = 'LKF-' + Math.floor(1000 + Math.random() * 9000);
+  return {
+    orderId,
+    timestamp: new Date().toISOString(),
+    source,
+    customer: { name, phone, address, note },
+    items: items.map(i => ({ name: i.name, type: i.type, qty: i.qty, price: i.price, subtotal: i.price * i.qty })),
+    total,
+    payment: selectedPayment,
+    restaurant: {
+      name: 'Loyal Kitchen Foods',
+      whatsapp: '+919494866610',
+      email: 'reddyaravind2201@gmail.com',
+      address: 'Park Lane Residency, Pragati Nagar, Hyderabad'
+    }
+  };
+}
+
+async function placeOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  if (!name || !phone || !address) { alert('Please fill in your name, phone, and delivery address.'); return; }
+  if (!Object.keys(cart).length) { alert('Your cart is empty!'); return; }
+  const btn = document.querySelector('.btn-place-order');
+  btn.textContent = 'Placing...'; btn.disabled = true;
+  const payload = buildOrderPayload('website');
+  sendToN8N(payload);
+  closeCheckout();
+  document.getElementById('orderId').textContent = `ORDER #${payload.orderId}`;
+  document.getElementById('successOverlay').classList.add('open');
+  cart = {}; updateCartUI();
+  btn.textContent = 'Place Order →'; btn.disabled = false;
+}
+
+async function orderViaWhatsApp() {
+  const items = Object.values(cart);
+  if (!items.length) { alert('Your cart is empty!'); return; }
+  const payload = buildOrderPayload('whatsapp');
+  sendToN8N(payload);
+  const msg = encodeURIComponent(
+    `🍽️ *New Order - Loyal Kitchen Foods*\n\n` +
+    `*Order ID:* ${payload.orderId}\n` +
+    `*Customer:* ${payload.customer.name}\n` +
+    `*Phone:* ${payload.customer.phone}\n` +
+    `*Address:* ${payload.customer.address || 'Not provided'}\n\n` +
+    `*Order Items:*\n${items.map(i => `• ${i.name} x${i.qty} = ₹${i.price * i.qty}`).join('\n')}\n\n` +
+    `*Total: ₹${payload.total}*\n` +
+    `*Payment:* ${payload.payment.toUpperCase()}\n\n` +
+    `*Note:* ${payload.customer.note || 'None'}\n\nPlease confirm my order! 🙏`
+  );
+  window.open(`https://wa.me/919494866610?text=${msg}`, '_blank');
+  cart = {}; updateCartUI(); closeCheckout();
+}
+
+function closeSuccess() { document.getElementById('successOverlay').classList.remove('open'); }
+
+// ─── NOTIFICATION ──────────────────────────────────────────────────────────
+function showNotification(text) {
+  const n = document.getElementById('notification');
+  document.getElementById('notifText').textContent = text;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 2500);
+}
+
+// ─── CHATBOT ───────────────────────────────────────────────────────────────
+let chatOpen = false;
+function toggleChat() { chatOpen = !chatOpen; document.getElementById('chatWindow').classList.toggle('open', chatOpen); }
+
+const chatResponses = {
+  'menu': '📋 We serve *Vegetarian Delights* like Aloo Gobi, Dal Tadka, Veg Biryani, Palak Paneer & Kadai Paneer, and *Non-Veg Specialties* like Chicken Curry, Butter Chicken, Mutton Curry, Mutton Biryani, Prawn Masala & Crab Curry!',
+  'price': '💰 Prices range from ₹129 (Dal Tadka) to ₹399 (Crab Curry). Vegetarian dishes start at ₹129, and Non-Veg from ₹229. All fresh and freshly prepared!',
+  'order': '🛒 You can order right here on our website! Click "Add to Cart" on any dish, then checkout. Or use the WhatsApp button to order directly via WhatsApp!',
+  'timing': '⏰ We\'re open *Mon–Sat: 11 AM – 10:30 PM* and *Sunday: 12 PM – 9 PM*. Delivery takes 30–45 minutes!',
+  'delivery': '🛵 We deliver across Hyderabad! Delivery is free for orders above ₹299. For your area, please contact us on WhatsApp.',
+  'contact': '📞 Call us at +91 94948 66610, or WhatsApp the same number. Email: reddyaravind2201@gmail.com',
+  'payment': '💳 We accept Cash on Delivery, UPI/GPay, and Card payments. Easy and secure!',
+  'biryani': '🍛 Our Veg Biryani is ₹199 and Mutton Biryani is ₹349 — both slow-cooked with aromatic basmati and whole spices. Absolutely delicious!',
+  'spicy': '🌶️ Our dishes have a medium spice level by default. You can request "less spicy" or "extra spicy" in the special instructions when placing your order!',
+  'default': '😊 I\'m not sure about that, but I\'m happy to help! You can also reach us on WhatsApp at +91 94948 66610 for any specific questions.'
+};
+
+function getBotReply(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('menu') || m.includes('what') && m.includes('food')) return chatResponses.menu;
+  if (m.includes('price') || m.includes('cost') || m.includes('rate') || m.includes('₹') || m.includes('rs')) return chatResponses.price;
+  if (m.includes('order') || m.includes('buy')) return chatResponses.order;
+  if (m.includes('time') || m.includes('hour') || m.includes('open') || m.includes('timing')) return chatResponses.timing;
+  if (m.includes('deliver')) return chatResponses.delivery;
+  if (m.includes('contact') || m.includes('phone') || m.includes('call') || m.includes('email')) return chatResponses.contact;
+  if (m.includes('pay') || m.includes('upi') || m.includes('card') || m.includes('cash')) return chatResponses.payment;
+  if (m.includes('biryani')) return chatResponses.biryani;
+  if (m.includes('spic') || m.includes('hot')) return chatResponses.spicy;
+  return chatResponses.default;
+}
+
+function addMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${type}`;
+  div.innerHTML = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg(text, 'user');
+  input.value = '';
+  document.getElementById('chatSuggestions').style.display = 'none';
+  const msgs = document.getElementById('chatMessages');
+  const typing = document.createElement('div');
+  typing.className = 'chat-typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    msgs.removeChild(typing);
+    addMsg(getBotReply(text), 'bot');
+  }, 800 + Math.random() * 600);
+}
+
+function quickAsk(text) {
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+
+// ─── MISC ──────────────────────────────────────────────────────────────────
+function toggleNav() { document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'; }
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  nav.style.background = window.scrollY > 50 ? 'rgba(13,13,13,0.98)' : 'rgba(13,13,13,0.92)';
+});
+
+document.getElementById('checkoutModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCheckout();
+});
+document.getElementById('successOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeSuccess();
+});
+
+// Format card number
+document.addEventListener('input', e => {
+  if (e.target.id === 'cardNum') {
+    let v = e.target.value.replace(/\D/g,'').slice(0,16);
+    e.target.value = v.replace(/(.{4})/g,'$1 ').trim();
+  }
+});
+</script>
+</body>
+</html>

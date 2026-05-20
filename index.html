@@ -790,6 +790,12 @@
         </div>
         <div class="form-row">
           <div class="form-group full">
+            <label>Email Address <span style="color:var(--gold);font-size:0.7rem;">(order confirmation will be sent here)</span></label>
+            <input type="email" id="custEmail" placeholder="yourname@gmail.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
             <label>Delivery Address</label>
             <input type="text" id="custAddress" placeholder="House no, Street, Area, City" />
           </div>
@@ -1008,14 +1014,16 @@ function selectPayment(el, method) {
 
 // ─── n8n WEBHOOK CONFIG ───────────────────────────────────────────────────
 // 👉 Paste your n8n Webhook URL below after creating the workflow in n8n
-const N8N_WEBHOOK_URL = 'https://reddyaravind.app.n8n.cloud/workflow/128WPMMmxmWlLHHp';
+const N8N_WEBHOOK_URL = 'https://reddyaravind.app.n8n.cloud/webhook/loyal-kitchen-order';
 
 async function sendToN8N(orderData) {
   try {
     const res = await fetch(N8N_WEBHOOK_URL, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
       body: JSON.stringify(orderData)
     });
     console.log('✅ Order sent to n8n:', orderData.orderId);
@@ -1027,6 +1035,7 @@ async function sendToN8N(orderData) {
 function buildOrderPayload(source) {
   const name = document.getElementById('custName').value.trim() || 'Customer';
   const phone = document.getElementById('custPhone').value.trim() || '';
+  const email = document.getElementById('custEmail').value.trim() || '';
   const address = document.getElementById('custAddress').value.trim() || '';
   const note = document.getElementById('custNote').value.trim() || '';
   const items = Object.values(cart);
@@ -1036,7 +1045,7 @@ function buildOrderPayload(source) {
     orderId,
     timestamp: new Date().toISOString(),
     source,
-    customer: { name, phone, address, note },
+    customer: { name, phone, email, address, note },
     items: items.map(i => ({ name: i.name, type: i.type, qty: i.qty, price: i.price, subtotal: i.price * i.qty })),
     total,
     payment: selectedPayment,
@@ -1052,13 +1061,15 @@ function buildOrderPayload(source) {
 async function placeOrder() {
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
   const address = document.getElementById('custAddress').value.trim();
   if (!name || !phone || !address) { alert('Please fill in your name, phone, and delivery address.'); return; }
+  if (!email) { alert('Please enter your email address to receive order confirmation.'); return; }
   if (!Object.keys(cart).length) { alert('Your cart is empty!'); return; }
   const btn = document.querySelector('.btn-place-order');
   btn.textContent = 'Placing...'; btn.disabled = true;
   const payload = buildOrderPayload('website');
-  sendToN8N(payload);
+  await sendToN8N(payload);
   closeCheckout();
   document.getElementById('orderId').textContent = `ORDER #${payload.orderId}`;
   document.getElementById('successOverlay').classList.add('open');
